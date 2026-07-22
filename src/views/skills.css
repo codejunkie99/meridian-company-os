@@ -1,0 +1,157 @@
+.sk-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.sk-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.sk-row {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  align-items: center;
+}
+
+.sk-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sk-name { font-weight: 600; font-size: 13.5px; }
+.sk-blurb { line-height: 1.45; }
+.sk-pack { color: var(--tx-2); }
+.sk-src {
+  display: inline-flex; align-items: center; gap: 3px;
+  color: var(--tx-2);
+}
+.sk-src:hover { color: var(--accent-strong); }
+
+.sk-delete {
+  margin-left: auto;
+  color: var(--tx-2);
+}
+
+.sk-delete.armed {
+  color: var(--st-blocked);
+  border-color: rgba(242, 109, 109, 0.35);
+  background: rgba(242, 109, 109, 0.08);
+}
+
+.sk-delete.armed:hover {
+  color: var(--st-blocked);
+  background: rgba(242, 109, 109, 0.12);
+}
+
+.sk-install {
+  display: flex; flex-direction: column; gap: var(--sp-2);
+  align-items: flex-end;
+}
+
+.sk-holder {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 6px 2px 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--tx-1);
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.sk-holder:hover { border-color: rgba(242, 109, 109, 0.45); color: var(--st-blocked); }
+.sk-holder:hover .sk-x { opacity: 1; }
+.sk-x { opacity: 0.35; }
+
+.sk-select {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--tx-0);
+  font-size: 12px;
+  padding: 4px 8px;
+  max-width: 150px;
+}
+
+.sk-agents { display: flex; flex-direction: column; }
+.sk-agent {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line-soft);
+  display: flex; flex-direction: column; gap: var(--sp-2);
+}
+.sk-agent:last-child { border-bottom: none; }
+.sk-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sk-chip { cursor: pointer; transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease); }
+.sk-chip:hover { border-color: rgba(242, 109, 109, 0.45); color: var(--st-blocked); }
+
+.sk-modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-5);
+  background: rgba(4, 6, 8, 0.6);
+  animation: fade var(--fast) var(--ease);
+}
+
+.sk-modal {
+  width: min(30rem, 100%);
+  box-shadow: var(--shadow-2);
+  animation: pop var(--med) var(--ease);
+}
+
+.sk-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.sk-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.sk-field span {
+  color: var(--tx-2);
+  font-size: 0.71875rem;
+  font-weight: 550;
+}
+
+.sk-field input,
+.sk-field select,
+.sk-field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--tx-0);
+  padding: var(--sp-2) var(--sp-3);
+  outline: none;
+}
+
+.sk-field textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+.sk-field input:focus,
+.sk-field select:focus,
+.sk-field textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+.sk-field input::placeholder,
+.sk-field textarea::placeholder {
+  color: var(--tx-3);
+}
+
+.sk-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+@media (max-width: 1100px) {
+  .sk-grid { grid-template-columns: 1fr; }
+  .sk-row { grid-template-columns: 1fr; }
+  .sk-install { align-items: flex-start; }
+}

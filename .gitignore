@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.kimi-runtime/
+.data/
+tsconfig.tsbuildinfo
+.DS_Store
+*.local
+.env
+.env.*

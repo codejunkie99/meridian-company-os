@@ -1,0 +1,341 @@
+.space-page {
+  max-width: 1480px;
+  height: calc(100dvh - 3.25rem);
+  padding-bottom: var(--sp-5);
+  overflow: hidden;
+}
+
+.space-shell {
+  display: flex;
+  gap: var(--sp-4);
+  height: 100%;
+  min-height: 0;
+}
+
+.space-rail {
+  width: 16.25rem;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.space-operator-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.space-operator {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  color: var(--tx-1);
+  text-align: left;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.space-operator:hover {
+  background: var(--bg-2);
+  color: var(--tx-0);
+}
+
+.space-operator.active {
+  background: var(--bg-3);
+  border-color: var(--line);
+  color: var(--tx-0);
+}
+
+.space-operator-name,
+.space-operator-title {
+  display: block;
+}
+
+.space-operator-name {
+  font-weight: 600;
+  font-size: 0.8125rem;
+}
+
+.space-operator-title {
+  color: var(--tx-2);
+  font-size: 0.71875rem;
+  margin-top: 1px;
+}
+
+.space-operator-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-1);
+}
+
+.space-chat {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.space-chat-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--line-soft);
+  flex: none;
+}
+
+.space-chat-head h1 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+.space-agent-title {
+  color: var(--tx-2);
+  font-size: 0.8125rem;
+  margin-top: 2px;
+}
+
+.space-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+}
+
+.space-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.space-message {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: min(46rem, 82%);
+}
+
+.space-message.user {
+  align-self: flex-end;
+  justify-content: flex-end;
+}
+
+.space-message.agent {
+  align-self: flex-start;
+}
+
+.space-message-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.space-bubble {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  padding: var(--sp-3);
+  color: var(--tx-0);
+}
+
+.space-message.user .space-bubble {
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-2));
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+}
+
+.space-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.space-bubble p + p {
+  margin-top: var(--sp-1);
+}
+
+.space-trace {
+  display: flex;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  color: var(--tx-2);
+  background: var(--bg-1);
+  font-size: 0.71875rem;
+}
+
+.space-trace svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--tx-3);
+}
+
+.space-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+.space-working {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--tx-1);
+}
+
+.space-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.space-dots i {
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: space-dot 780ms var(--ease) infinite;
+}
+
+.space-dots i:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.space-dots i:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.space-live-trace {
+  color: var(--tx-2);
+  font-size: 0.71875rem;
+}
+
+.space-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-1);
+  flex: none;
+}
+
+.space-composer textarea {
+  flex: 1;
+  min-height: 3rem;
+  max-height: 9rem;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--tx-0);
+  padding: var(--sp-2) var(--sp-3);
+  outline: none;
+}
+
+.space-composer textarea:focus {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+.space-composer textarea::placeholder {
+  color: var(--tx-3);
+}
+
+.space-send {
+  min-height: 3rem;
+}
+
+.space-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes space-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-0.2rem);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .space-page {
+    height: calc(100dvh - 3.25rem);
+    padding-bottom: var(--sp-4);
+  }
+
+  .space-shell {
+    flex-direction: column;
+  }
+
+  .space-rail {
+    width: 100%;
+    max-height: 12rem;
+  }
+
+  .space-message {
+    max-width: 94%;
+  }
+
+  .space-composer {
+    flex-direction: column;
+  }
+
+  .space-composer textarea,
+  .space-send {
+    width: 100%;
+  }
+}
+/* Kimi OAuth connect card */
+.space-rail-foot {
+  margin-top: auto;
+  padding: var(--sp-3);
+  border-top: 1px solid var(--line-soft);
+}
+.kimi-conn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-3);
+  font-size: 12.5px;
+}
+.kimi-conn.connected { border-color: rgba(52, 211, 153, 0.35); }
+.kimi-conn.pending { border-color: rgba(234, 179, 8, 0.35); }
+.kimi-conn.error { border-color: rgba(242, 109, 109, 0.35); }
+.kimi-conn b { font-size: 12.5px; }
+.kimi-code {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  color: var(--accent-strong);
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+}
+.kimi-open { align-self: flex-start; text-decoration: none; }
+.kimi-spin { animation: kimi-rotate 1.1s linear infinite; }
+@keyframes kimi-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

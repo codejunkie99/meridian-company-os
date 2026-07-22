@@ -1,0 +1,148 @@
+.reports-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.reports-view .page-head {
+  margin-bottom: 0;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.75fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.reports-title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+}
+
+.reports-title h2 {
+  margin: var(--sp-1) 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.reports-copy p,
+.reports-sentences p {
+  margin: 0 0 var(--sp-3);
+  color: var(--tx-1);
+}
+
+.reports-copy p:last-child,
+.reports-sentences p:last-child {
+  margin-bottom: 0;
+}
+
+.reports-list,
+.reports-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.reports-stack {
+  gap: var(--sp-3);
+}
+
+.reports-task-row,
+.reports-decision-row,
+.reports-agent-row,
+.reports-goal-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  min-width: 0;
+}
+
+.reports-list > :last-child {
+  border-bottom: 0;
+}
+
+.reports-task-row:hover,
+.reports-agent-row:hover,
+.reports-goal-row:hover,
+.reports-budget-row:hover {
+  background: var(--bg-2);
+}
+
+.reports-budget-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: 100%;
+  padding: var(--sp-2);
+  border-radius: var(--r-sm);
+  text-align: left;
+}
+
+.reports-budget-row .row {
+  justify-content: space-between;
+}
+
+.reports-chart-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.reports-big {
+  font-size: 1.45rem;
+  font-weight: 650;
+}
+
+.reports-bars {
+  height: 72px;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: var(--sp-1);
+  align-items: end;
+  margin-top: var(--sp-4);
+}
+
+.reports-bar {
+  height: 100%;
+  display: flex;
+  align-items: end;
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.reports-bar i {
+  width: 100%;
+  display: block;
+  min-height: var(--sp-2);
+  background: var(--accent);
+}
+
+.reports-agent-name {
+  display: block;
+  font-weight: 600;
+}
+
+.reports-goal-row .progress {
+  width: 120px;
+}
+
+@media (max-width: 980px) {
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-title,
+  .reports-view .page-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
